@@ -1,0 +1,1532 @@
+{
+  "version": 9,
+  "characters": [
+    {
+      "id": "u1277e-brown",
+      "name": "Darkpaw Brown",
+      "level": 1,
+      "asset": "/res/units/u1277e-brown/u1277e-brown",
+      "type": "strength",
+      "element": "fire",
+      "hp": 5000,
+      "atk": 430,
+      "magical_atk": 0,
+      "dps": 430,
+      "physical_def": 350,
+      "magical_def": 200,
+      "hit_rate": 100,
+      "skill_hit_rate": 80,
+      "speed": 800,
+      "evade": 30,
+      "skill_evade": 30,
+      "critical_rate": 20,
+      "critical_damage": 150,
+      "growth": {
+        "hp": 100,
+        "atk": 8,
+        "magical_atk": 0,
+        "physical_def": 6,
+        "magical_def": 4
+      },
+      "skill": [
+        "sk1134_brown",
+        "hsk1134_brown"
+      ],
+      "ability": [
+        "18"
+      ],
+      "rarity": "SR"
+    },
+    {
+      "id": "u1627e-cony",
+      "name": "Golden Aries Cony",
+      "level": 1,
+      "type": "agility",
+      "element": "wood",
+      "rarity": "R",
+      "asset": "/res/units/u1627e-cony/u1627e-cony",
+      "hp": 2500,
+      "atk": 610,
+      "magical_atk": 0,
+      "dps": 671,
+      "physical_def": 125,
+      "magical_def": 90,
+      "hit_rate": 100,
+      "skill_hit_rate": 90,
+      "speed": 710,
+      "evade": 10,
+      "skill_evade": 10,
+      "critical_rate": 25,
+      "critical_damage": 200,
+      "growth": {
+        "hp": 55,
+        "atk": 6,
+        "magical_atk": 0,
+        "physical_def": 3,
+        "magical_def": 2
+      },
+      "skill": [
+        "sk1626_cony",
+        "hsk1626_cony"
+      ],
+      "ability": [
+        "12"
+      ]
+    },
+    {
+      "id": "u1629e-boss",
+      "name": "Crown Gemini Boss",
+      "level": 1,
+      "rarity": "R",
+      "type": "strength",
+      "element": "wood",
+      "growth": {
+        "hp": 70,
+        "atk": 3,
+        "magical_atk": 0,
+        "physical_def": 5,
+        "magical_def": 3
+      },
+      "asset": "",
+      "skill": [
+        "sk1628_boss",
+        "hsk1628_boss"
+      ],
+      "ability": [
+        "14"
+      ],
+      "hp": 3500,
+      "atk": 210,
+      "magical_atk": 0,
+      "dps": 210,
+      "physical_def": 220,
+      "magical_def": 130,
+      "hit_rate": 100,
+      "skill_hit_rate": 80,
+      "speed": 695,
+      "evade": 30,
+      "skill_evade": 30,
+      "critical_rate": 20,
+      "critical_damage": 150
+    },
+    {
+      "id": "u1327e-sally",
+      "name": "King of the Forest & Sally",
+      "level": 1,
+      "rarity": "R",
+      "type": "intelligence",
+      "element": "water",
+      "growth": {
+        "hp": 50,
+        "atk": 2,
+        "magical_atk": 7,
+        "physical_def": 2,
+        "magical_def": 2
+      },
+      "asset": "",
+      "skill": [
+        "sk1326_sally",
+        "hsk1326_sally"
+      ],
+      "ability": [
+        "20"
+      ],
+      "hp": 2650,
+      "atk": 125,
+      "magical_atk": 672,
+      "dps": 298,
+      "physical_def": 63,
+      "magical_def": 99,
+      "hit_rate": 100,
+      "skill_hit_rate": 100,
+      "speed": 725,
+      "evade": 10,
+      "skill_evade": 10,
+      "critical_rate": 10,
+      "critical_damage": 125
+    },
+    {
+      "id": "u1430e-moon",
+      "name": "Invincible Sheriff Moon",
+      "level": 1,
+      "rarity": "R",
+      "type": "agility",
+      "element": "wood",
+      "growth": {
+        "hp": 53,
+        "atk": 8,
+        "magical_atk": 0,
+        "physical_def": 3,
+        "magical_def": 1
+      },
+      "asset": "",
+      "skill": [
+        "hsk1429_moon",
+        "sk1429_moon"
+      ],
+      "ability": [
+        "16"
+      ],
+      "hp": 2350,
+      "atk": 712,
+      "magical_atk": 0,
+      "dps": 783,
+      "physical_def": 120,
+      "magical_def": 85,
+      "hit_rate": 100,
+      "skill_hit_rate": 90,
+      "speed": 710,
+      "evade": 10,
+      "skill_evade": 10,
+      "critical_rate": 25,
+      "critical_damage": 200
+    }
+  ],
+  "skills": [
+    {
+      "id": "sk1134_brown",
+      "asset": "/res/units/u1277e-brown/skill_icon_sk1134_brown.png",
+      "cost": 1,
+      "name": "Darkpaw Strike",
+      "character_id": "u1277e-brown",
+      "cooldown": 1,
+      "description": "Gây sát thương bằng 10% HP tối đa của bản thân, giảm hit rate mục tiêu 10% trong 2 lượt.",
+      "effects": [
+        {
+          "effect_id": "1.4",
+          "basis": "hp",
+          "percent": 10,
+          "turns": 0,
+          "target": "enemy"
+        },
+        {
+          "effect_id": "4.5",
+          "percent": 10,
+          "turns": 2,
+          "target": "enemy"
+        }
+      ],
+      "upgrade": {
+        "level": 160,
+        "cost": 1,
+        "cooldown": 1,
+        "description": "Gây sát thương bằng 20% HP tối đa của bản thân, giảm hit rate mục tiêu 15% trong 2 lượt.",
+        "effects": [
+          {
+            "effect_id": "1.4",
+            "basis": "hp",
+            "percent": 20,
+            "turns": 0,
+            "target": "enemy"
+          },
+          {
+            "effect_id": "4.5",
+            "percent": 15,
+            "turns": 2,
+            "target": "enemy"
+          }
+        ]
+      },
+      "moveToTarget": true
+    },
+    {
+      "id": "hsk1134_brown",
+      "asset": "/res/units/u1277e-brown/skill_icon_hsk1134_brown.png",
+      "cost": 2,
+      "name": "Darkpaw Guard",
+      "character_id": "u1277e-brown",
+      "cooldown": 3,
+      "description": "Tạo khiên bằng 50% HP tối đa của bản thân trong 2 lượt.",
+      "effects": [
+        {
+          "effect_id": "2.4",
+          "basis": "hp",
+          "percent": 50,
+          "turns": 2,
+          "target": "self"
+        }
+      ]
+    },
+    {
+      "id": "sk1626_cony",
+      "name": "Aries Drawing",
+      "character_id": "u1627e-cony",
+      "asset": "/res/units/u1627e-cony/skill_icon_sk1626_cony.png",
+      "cost": 1,
+      "cooldown": 2,
+      "description": "Tăng 25 điểm phần trăm Critical Rate cho bản thân trong 2 lượt.",
+      "effects": [
+        {
+          "effect_id": "7.1",
+          "percent": 25,
+          "turns": 2,
+          "target": "self"
+        }
+      ],
+      "upgrade": {
+        "level": 160,
+        "cost": 2,
+        "cooldown": 2,
+        "description": "Tăng 35 điểm phần trăm Critical Rate cho toàn bộ đồng minh trong 2 lượt.",
+        "effects": [
+          {
+            "effect_id": "7.1",
+            "percent": 35,
+            "turns": 2,
+            "target": "all_allies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk1626_cony",
+      "name": "Giant Sheep Dash",
+      "character_id": "u1627e-cony",
+      "asset": "/res/units/u1627e-cony/skill_icon_hsk1626_cony.png",
+      "cost": 2,
+      "cooldown": 1,
+      "description": "Gây sát thương vật lý bằng 10% ATK mỗi lượt trong 2 lượt cho một kẻ địch.",
+      "effects": [
+        {
+          "effect_id": "1.5",
+          "basis": "atk",
+          "percent": 80,
+          "turns": 2,
+          "target": "enemy"
+        }
+      ],
+      "extraAnimations": [
+        {
+          "asset": "/res/units/u1627e-cony/u1627e-cony-bul3",
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "sk1628_boss",
+      "name": "Fusion!",
+      "asset": "/res/units/u1629e-boss/skill_icon_hsk1628_boss.png",
+      "character_id": "u1629e-boss",
+      "cost": 1,
+      "cooldown": 2,
+      "description": "Hồi 25% máu tối đa của bản thân\n",
+      "effects": [
+        {
+          "effect_id": "2.1",
+          "percent": 25,
+          "turns": 1,
+          "basis": "hp",
+          "target": "self"
+        }
+      ],
+      "upgrade": {
+        "level": 160,
+        "cost": 2,
+        "cooldown": 1,
+        "description": "Hồi 35% máu tối đa của bản thân trong 2 lượt",
+        "effects": [
+          {
+            "effect_id": "2.1",
+            "percent": 35,
+            "turns": 1,
+            "basis": "hp",
+            "target": "self"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk1628_boss",
+      "name": "Sync Attack!",
+      "asset": "/res/units/u1629e-boss/skill_icon_sk1628_boss.png",
+      "character_id": "u1629e-boss",
+      "cost": 2,
+      "cooldown": 3,
+      "description": "Gây sát thương trực tiếp hệ số 125% ATK cho 1 kẻ địch\nLiên tục gây sát thương hệ số 7% HP cho 1 kẻ địch (2 lượt)",
+      "effects": [
+        {
+          "effect_id": "1.4",
+          "percent": 7,
+          "turns": 2,
+          "basis": "hp",
+          "target": "enemy"
+        },
+        {
+          "effect_id": "1.1",
+          "percent": 125,
+          "turns": 1,
+          "basis": "atk",
+          "target": "enemy"
+        }
+      ]
+    },
+    {
+      "id": "sk1326_sally",
+      "name": "Bite!",
+      "asset": "/res/units/u1327e-sally/skill_icon_sk1326_sally.png",
+      "character_id": "u1327e-sally",
+      "cost": 3,
+      "cooldown": 3,
+      "description": "Gây sát thương trực tiếp hệ số 125% Magical attack cho toàn bộ kẻ địch\nGiảm tốc độ toàn bộ kẻ địch 10%\n",
+      "effects": [
+        {
+          "effect_id": "1.2",
+          "percent": 125,
+          "turns": 1,
+          "basis": "magical_atk",
+          "target": "all_enemies"
+        },
+        {
+          "effect_id": "4.8",
+          "percent": 10,
+          "turns": 2,
+          "target": "all_enemies"
+        }
+      ],
+      "upgrade": {
+        "level": 160,
+        "cost": 3,
+        "cooldown": 3,
+        "description": "Gây sát thương trực tiếp hệ số 125% Magical attack cho toàn bộ kẻ địch\nGiảm tốc độ toàn bộ kẻ địch 20%\n",
+        "effects": [
+          {
+            "effect_id": "1.2",
+            "percent": 150,
+            "turns": 1,
+            "basis": "magical_atk",
+            "target": "all_enemies"
+          },
+          {
+            "effect_id": "4.8",
+            "percent": 20,
+            "turns": 2,
+            "target": "all_enemies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk1326_sally",
+      "name": "Brave Roar",
+      "asset": "/res/units/u1327e-sally/skill_icon_hsk1326_sally.png",
+      "character_id": "u1327e-sally",
+      "cost": 2,
+      "cooldown": 4,
+      "description": "Hồi phục 50% Magical attack HP cho toàn bộ đồng minh",
+      "effects": [
+        {
+          "effect_id": "2.1",
+          "percent": 50,
+          "turns": 3,
+          "basis": "magical_atk",
+          "target": "all_allies"
+        }
+      ]
+    },
+    {
+      "id": "sk1143_hachikuji",
+      "name": "Splash hammer",
+      "asset": "/res/units/u91022-thor/skill_icon_sk1143_hachikuji.png",
+      "character_id": "u91022-thor",
+      "cost": 1,
+      "cooldown": 1,
+      "description": "Gây Sát thương trực tiếp hệ số 250%*ATK cho 1 kẻ địch",
+      "effects": [
+        {
+          "effect_id": "1.1",
+          "percent": 250,
+          "turns": 0,
+          "basis": "atk",
+          "target": "enemy"
+        }
+      ],
+      "moveToTarget": true
+    },
+    {
+      "id": "u91044_s1",
+      "name": "Skill 1",
+      "asset": "/res/units/u91044-akira/skill_icon_sk1143_hachikuji.png",
+      "character_id": "u91044-akira",
+      "cost": 1,
+      "cooldown": 1,
+      "description": "Phản 40% sát thương vật lý nhận vào trong 1 lượt",
+      "effects": [
+        {
+          "effect_id": "7.7",
+          "percent": 40,
+          "turns": 1,
+          "target": "self"
+        }
+      ]
+    },
+    {
+      "id": "u91044_s2",
+      "name": "Skill 2",
+      "asset": "/res/units/u91044-akira/skill_icon_sk1143_hachikuji.png",
+      "character_id": "u91044-akira",
+      "cost": 1,
+      "cooldown": 3,
+      "description": "Giải hiệu ứng bất lợi cho bản thân hoặc 1 đồng minh",
+      "effects": [
+        {
+          "effect_id": "5.1",
+          "percent": 0,
+          "turns": 0,
+          "target": "self_or_ally"
+        }
+      ]
+    },
+    {
+      "id": "u91055-eugene_s1",
+      "name": "Skill 1",
+      "asset": "/res/units/u91055-eugene/u91055-eugene.png",
+      "character_id": "u91055-eugene",
+      "cost": 2,
+      "cooldown": 2,
+      "description": "",
+      "effects": [
+        {
+          "effect_id": "1.1",
+          "percent": 75,
+          "turns": 1,
+          "basis": "atk",
+          "target": "enemy"
+        },
+        {
+          "effect_id": "4.1",
+          "percent": 15,
+          "turns": 2,
+          "target": "enemy"
+        }
+      ],
+      "moveToTarget": true
+    },
+    {
+      "id": "u91055-eugene_s2",
+      "name": "Skill 2",
+      "asset": "/res/units/u91055-eugene/u91055-eugene.png",
+      "character_id": "u91055-eugene",
+      "cost": 1,
+      "cooldown": 0,
+      "description": "",
+      "effects": [
+        {
+          "effect_id": "1.3",
+          "percent": 50,
+          "turns": 1,
+          "basis": "dps",
+          "target": "all_enemies"
+        }
+      ]
+    },
+    {
+      "id": "hsk1429_moon",
+      "name": "Sundown",
+      "asset": "/res/units/u1430e-moon/skill_icon_sk1429_moon.png",
+      "character_id": "u1430e-moon",
+      "cost": 1,
+      "cooldown": 3,
+      "description": "Tăng 100% sát thương đánh thường. (2 lượt)\nTăng 25% tỉ lệ chí mạng. (2 lượt)\nNhận thêm 1 lượt chơi.",
+      "effects": [
+        {
+          "effect_id": "7.3",
+          "percent": 100,
+          "turns": 2,
+          "target": "self"
+        },
+        {
+          "effect_id": "5.5",
+          "percent": 0,
+          "turns": 0,
+          "target": "self"
+        },
+        {
+          "effect_id": "7.1",
+          "percent": 25,
+          "turns": 2,
+          "target": "self"
+        }
+      ],
+      "upgrade": {
+        "level": 160,
+        "cost": 2,
+        "cooldown": 3,
+        "description": "Tăng 100% sát thương đánh thường. (2 lượt)\nTăng 25% tỉ lệ chí mạng. (2 lượt)\nTăng 100% sát thương chí mạng (2 lượt)\nNhận thêm 1 lượt chơi.",
+        "effects": [
+          {
+            "effect_id": "7.3",
+            "percent": 150,
+            "turns": 2,
+            "target": "self"
+          },
+          {
+            "effect_id": "5.5",
+            "percent": 0,
+            "turns": 0,
+            "target": "self"
+          },
+          {
+            "effect_id": "7.1",
+            "percent": 40,
+            "turns": 2,
+            "target": "self"
+          },
+          {
+            "effect_id": "7.2",
+            "percent": 100,
+            "turns": 2,
+            "target": "self"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sk1429_moon",
+      "name": "Prairie Showdown",
+      "asset": "/res/units/u1430e-moon/skill_icon_hsk1429_moon.png",
+      "character_id": "u1430e-moon",
+      "cost": 1,
+      "cooldown": 0,
+      "description": "Áp dụng \"Mộc Nhược\" lên 1 kẻ địch. (1 lượt)\nGiảm Giáp vật lý của kẻ địch đi 20% (1 lượt)\nNhận thêm 1 lượt.",
+      "effects": [
+        {
+          "effect_id": "6.3",
+          "percent": 0,
+          "turns": 1,
+          "target": "enemy"
+        },
+        {
+          "effect_id": "4.1",
+          "percent": 20,
+          "turns": 1,
+          "target": "enemy"
+        },
+        {
+          "effect_id": "5.5",
+          "percent": 0,
+          "turns": 0,
+          "target": "self"
+        }
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "1",
+      "name": "Skill Cost Increase",
+      "asset": "/res/abilities/ab219_mineraladd_icon (1).png",
+      "description": "Tăng 1 khoáng sản yêu cầu thi triển kỹ năng cho 2 kẻ địch ngẫu nhiên.",
+      "cooldown": 1,
+      "trigger": "turn_start",
+      "rules": [
+        {
+          "kind": "skill_cost_increase",
+          "amount": 1,
+          "count": 2,
+          "target": "random_enemies",
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Revive",
+      "asset": "/res/abilities/ab218_revive_icon.png",
+      "description": "75% sống lại với 50% HP tối đa; chỉ một lần.",
+      "cooldown": 0,
+      "trigger": "on_defeat",
+      "rules": [
+        {
+          "kind": "revive",
+          "chance": 75,
+          "hpPercent": 50,
+          "maxUses": 1
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Shield",
+      "asset": "/res/abilities/ab229_st_shield_icon.png",
+      "description": "Khởi đầu: giảm 50% sát thương và 50% né hiệu ứng trong 2 lượt.",
+      "cooldown": 0,
+      "trigger": "battle_start",
+      "rules": [
+        {
+          "kind": "damage_guard",
+          "target": "self",
+          "reduction": 50,
+          "debuffEvade": 50,
+          "turns": 2,
+          "breakOnPierce": true
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Shield+",
+      "asset": "/res/abilities/ab229_st_shield_icon.png",
+      "description": "Bản thân 2 lượt: giảm sát thương 50%, né hiệu ứng 50%; đồng minh 1 lượt: giảm sát thương 50%, né hiệu ứng 25%.",
+      "cooldown": 0,
+      "trigger": "battle_start",
+      "rules": [
+        {
+          "kind": "damage_guard",
+          "target": "self",
+          "reduction": 50,
+          "debuffEvade": 50,
+          "turns": 2,
+          "breakOnPierce": true
+        },
+        {
+          "kind": "damage_guard",
+          "target": "all_allies",
+          "reduction": 50,
+          "debuffEvade": 25,
+          "turns": 1,
+          "breakOnPierce": true,
+          "excludeSelf": true
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Mineral Mooch",
+      "asset": "/res/abilities/ab206_mindisturb_icon.png",
+      "description": "Ăn cắp 1 khoáng sản từ đối thủ.",
+      "cooldown": 1,
+      "trigger": "turn_start",
+      "rules": [
+        {
+          "kind": "mineral_steal",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Deployment Freeze",
+      "asset": "/res/abilities/ab224_cooltimeadd_icon.png",
+      "description": "Giảm 25% speed kẻ địch nhanh nhất; mỗi lần áp dụng chọn lại theo speed hiện tại.",
+      "cooldown": 3,
+      "trigger": "turn_start",
+      "rules": [
+        {
+          "kind": "speed_reduce",
+          "target": "fastest_enemy",
+          "percent": 25,
+          "turns": null,
+          "stacking": "reselect_fastest"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Shield Pierce",
+      "asset": "/res/abilities/ab235_perforate_icon.png",
+      "description": "Đánh thường bỏ qua giáp; kỹ năng bỏ qua 75% phòng thủ vật lý/phép và khiên chắn sát thương. Shield/Shield+ chặn lượt hiện tại rồi vỡ lượt sau.",
+      "cooldown": 0,
+      "trigger": "before_attack",
+      "rules": [
+        {
+          "kind": "shield_pierce",
+          "normalDefIgnore": 100,
+          "skillDefIgnore": 75,
+          "bypassDamageShield": true,
+          "guardBreak": "next_turn"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Eagle Eyes",
+      "asset": "/res/abilities/ab104_souleye_icon.png",
+      "description": "Tăng Hit Rate 10 điểm phần trăm và Skill Hit Rate 30 điểm phần trăm.",
+      "cooldown": 0,
+      "trigger": "battle_start",
+      "rules": [
+        {
+          "kind": "accuracy_boost",
+          "hitRate": 10,
+          "skillHitRate": 30
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Deploy Stun: Strength",
+      "asset": "/res/abilities/ab227_st_stun_icon.png",
+      "description": "Đầu lượt: choáng mọi kẻ địch hệ type strength trong 1 lượt; CD 4 lượt.",
+      "cooldown": 4,
+      "trigger": "turn_start",
+      "rules": [
+        {
+          "kind": "deploy_stun",
+          "enemyType": "strength",
+          "turns": 1,
+          "target": "all_matching_enemies"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Deploy Stun: Agility",
+      "asset": "/res/abilities/ab227_st_stun_icon.png",
+      "description": "Đầu lượt: choáng mọi kẻ địch hệ type agility trong 1 lượt; CD 4 lượt.",
+      "cooldown": 4,
+      "trigger": "turn_start",
+      "rules": [
+        {
+          "kind": "deploy_stun",
+          "enemyType": "agility",
+          "turns": 1,
+          "target": "all_matching_enemies"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Deploy Stun: Intelligence",
+      "asset": "/res/abilities/ab227_st_stun_icon.png",
+      "description": "Đầu lượt: choáng mọi kẻ địch hệ type intelligence trong 1 lượt; CD 4 lượt.",
+      "cooldown": 4,
+      "trigger": "turn_start",
+      "rules": [
+        {
+          "kind": "deploy_stun",
+          "enemyType": "intelligence",
+          "turns": 1,
+          "target": "all_matching_enemies"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Berserk",
+      "asset": "/res/abilities/ab231_bloodlust_icon.png",
+      "description": "Hồi sinh với 1 HP, tăng 300% ATK và Magical ATK, miễn sát thương 2 lượt (Shield Pierce xuyên được), sau đó chết vĩnh viễn.",
+      "cooldown": 0,
+      "trigger": "on_defeat",
+      "rules": [
+        {
+          "kind": "berserk",
+          "hp": 1,
+          "attackIncreasePercent": 300,
+          "turns": 2,
+          "damageImmune": true,
+          "bypassByShieldPierce": true,
+          "permanentDeath": true,
+          "maxUses": 1
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Last Attack",
+      "asset": "/res/abilities/ab213_lastatk_icon.png",
+      "description": "Khi bị hạ gục, thi triển một kỹ năng ngẫu nhiên, bỏ qua hồi chiêu và chi phí khoáng sản.",
+      "cooldown": 0,
+      "trigger": "on_defeat",
+      "rules": [
+        {
+          "kind": "last_attack",
+          "randomSkill": true,
+          "ignoreCooldown": true,
+          "ignoreCost": true,
+          "maxUses": 1
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Mineral Restore",
+      "asset": "/res/abilities/ab212_minplus_icon.png",
+      "description": "Hồi thêm 1 khoáng sản sau mỗi đòn đánh thường.",
+      "cooldown": 0,
+      "trigger": "after_normal_attack",
+      "rules": [
+        {
+          "kind": "mineral_restore",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Iron Body",
+      "asset": "/res/abilities/skill_icon_iron_body.png",
+      "description": "Sau khi chịu sát thương, nếu còn sống và HP dưới 50%, hồi 20% HP tối đa + 10% HP đã mất. CD 3 lượt.",
+      "cooldown": 3,
+      "trigger": "after_damage_taken",
+      "rules": [
+        {
+          "kind": "iron_body",
+          "thresholdPercent": 50,
+          "maxHpHealPercent": 20,
+          "missingHpHealPercent": 10
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Vampire",
+      "asset": "/res/abilities/skill_icon_usk056_batman2.png",
+      "description": "Hồi HP bằng 20% sát thương thực tế gây lên HP đối thủ.",
+      "cooldown": 0,
+      "trigger": "after_damage_dealt",
+      "rules": [
+        {
+          "kind": "lifesteal",
+          "damagePercent": 20
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Sturdy",
+      "asset": "/res/abilities/ab302_fortune_str_icon.png",
+      "description": "Tăng Physical DEF và Magical DEF 10%; nếu đang có khiên, tăng 20%.",
+      "cooldown": 0,
+      "trigger": "passive",
+      "rules": [
+        {
+          "kind": "conditional_defense",
+          "basePercent": 10,
+          "shieldedPercent": 20
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Toughees",
+      "asset": "/res/abilities/ab301_absorb_str_icon.png",
+      "description": "Khi bắt đầu trận, nhận khiên bằng 20% HP tối đa.",
+      "cooldown": 0,
+      "trigger": "battle_start",
+      "rules": [
+        {
+          "kind": "initial_shield",
+          "maxHpPercent": 20
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "Covert Action",
+      "asset": "/res/abilities/ab215_hide_icon.png",
+      "description": "Miễn sát thương từ đầu trận đến ngay trước khi bắt đầu lượt đầu tiên của bản thân.",
+      "cooldown": 0,
+      "trigger": "battle_start",
+      "rules": [
+        {
+          "kind": "until_first_turn_immunity",
+          "damageImmune": true
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Haste",
+      "asset": "/res/abilities/skill_icon_speeding.png",
+      "description": "Tăng Speed bản thân 25%.",
+      "cooldown": 0,
+      "trigger": "passive",
+      "rules": [
+        {
+          "kind": "speed_boost",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Skill Barrier",
+      "asset": "",
+      "description": "Tăng Skill Evade 50 điểm phần trăm.",
+      "cooldown": 0,
+      "trigger": "passive",
+      "rules": [
+        {
+          "kind": "skill_evade_boost",
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Skill Barrier+",
+      "asset": "",
+      "description": "Tăng Skill Evade 70 điểm phần trăm.",
+      "cooldown": 0,
+      "trigger": "passive",
+      "rules": [
+        {
+          "kind": "skill_evade_boost",
+          "percent": 70
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "1.1",
+      "name": "Sát thương theo ATK",
+      "kind": "damage",
+      "target": "enemy",
+      "bases": [
+        "atk"
+      ],
+      "percent": 100,
+      "turns": 0,
+      "periodic": false,
+      "damageType": "physical"
+    },
+    {
+      "id": "1.2",
+      "name": "Sát thương theo MAGICAL_ATK",
+      "kind": "damage",
+      "target": "enemy",
+      "bases": [
+        "magical_atk"
+      ],
+      "percent": 100,
+      "turns": 0,
+      "periodic": false,
+      "damageType": "magical"
+    },
+    {
+      "id": "1.3",
+      "name": "Sát thương theo DPS",
+      "kind": "damage",
+      "target": "enemy",
+      "bases": [
+        "dps"
+      ],
+      "percent": 100,
+      "turns": 0,
+      "periodic": false,
+      "damageType": "unspecified"
+    },
+    {
+      "id": "1.4",
+      "name": "Sát thương theo HP",
+      "kind": "damage",
+      "target": "enemy",
+      "bases": [
+        "hp"
+      ],
+      "percent": 100,
+      "turns": 0,
+      "periodic": false,
+      "damageType": "unspecified"
+    },
+    {
+      "id": "1.5",
+      "name": "Sát thương theo ATK mỗi lượt",
+      "kind": "damage",
+      "target": "enemy",
+      "bases": [
+        "atk"
+      ],
+      "percent": 100,
+      "turns": 2,
+      "periodic": true,
+      "damageType": "physical"
+    },
+    {
+      "id": "1.6",
+      "name": "Sát thương theo MAGICAL_ATK mỗi lượt",
+      "kind": "damage",
+      "target": "enemy",
+      "bases": [
+        "magical_atk"
+      ],
+      "percent": 100,
+      "turns": 2,
+      "periodic": true,
+      "damageType": "magical"
+    },
+    {
+      "id": "1.7",
+      "name": "Sát thương theo DPS mỗi lượt",
+      "kind": "damage",
+      "target": "enemy",
+      "bases": [
+        "dps"
+      ],
+      "percent": 100,
+      "turns": 2,
+      "periodic": true,
+      "damageType": "unspecified"
+    },
+    {
+      "id": "2.1",
+      "name": "Hồi máu",
+      "kind": "heal",
+      "target": "self",
+      "bases": [
+        "hp",
+        "atk",
+        "magical_atk"
+      ],
+      "percent": 20,
+      "turns": 2,
+      "periodic": true
+    },
+    {
+      "id": "2.4",
+      "name": "Lá chắn",
+      "kind": "shield",
+      "target": "self",
+      "bases": [
+        "hp",
+        "atk",
+        "magical_atk"
+      ],
+      "percent": 20,
+      "turns": 2,
+      "periodic": false
+    },
+    {
+      "id": "2.7",
+      "name": "Miễn nhiễm sát thương một lượt",
+      "kind": "immunity",
+      "target": "self",
+      "bases": [],
+      "percent": 100,
+      "turns": 2
+    },
+    {
+      "id": "2.8",
+      "name": "Tăng HP tối đa",
+      "kind": "max_hp",
+      "target": "self",
+      "bases": [],
+      "percent": 200,
+      "turns": 2
+    },
+    {
+      "id": "3.1",
+      "name": "Choáng",
+      "kind": "control",
+      "target": "enemy",
+      "bases": [],
+      "percent": 0,
+      "turns": 1,
+      "control": "stun"
+    },
+    {
+      "id": "3.2",
+      "name": "Câm lặng",
+      "kind": "control",
+      "target": "enemy",
+      "bases": [],
+      "percent": 0,
+      "turns": 1,
+      "control": "silence"
+    },
+    {
+      "id": "3.3",
+      "name": "Mê hoặc",
+      "kind": "control",
+      "target": "enemy",
+      "bases": [],
+      "percent": 0,
+      "turns": 1,
+      "control": "charm"
+    },
+    {
+      "id": "4.1",
+      "name": "Giảm physical_def",
+      "kind": "debuff",
+      "target": "enemy",
+      "bases": [],
+      "percent": 25,
+      "turns": 2,
+      "stat": "physical_def"
+    },
+    {
+      "id": "4.2",
+      "name": "Giảm magical_def",
+      "kind": "debuff",
+      "target": "enemy",
+      "bases": [],
+      "percent": 25,
+      "turns": 2,
+      "stat": "magical_def"
+    },
+    {
+      "id": "4.3",
+      "name": "Giảm evade",
+      "kind": "debuff",
+      "target": "enemy",
+      "bases": [],
+      "percent": 25,
+      "turns": 2,
+      "stat": "evade"
+    },
+    {
+      "id": "4.4",
+      "name": "Giảm skill_evade",
+      "kind": "debuff",
+      "target": "enemy",
+      "bases": [],
+      "percent": 25,
+      "turns": 2,
+      "stat": "skill_evade"
+    },
+    {
+      "id": "4.5",
+      "name": "Giảm hit_rate",
+      "kind": "debuff",
+      "target": "enemy",
+      "bases": [],
+      "percent": 25,
+      "turns": 2,
+      "stat": "hit_rate"
+    },
+    {
+      "id": "4.6",
+      "name": "Giảm skill_hit_rate",
+      "kind": "debuff",
+      "target": "enemy",
+      "bases": [],
+      "percent": 25,
+      "turns": 2,
+      "stat": "skill_hit_rate"
+    },
+    {
+      "id": "4.7",
+      "name": "Giảm healing_received",
+      "kind": "debuff",
+      "target": "enemy",
+      "bases": [],
+      "percent": 25,
+      "turns": 2,
+      "stat": "healing_received"
+    },
+    {
+      "id": "4.8",
+      "name": "Giảm speed",
+      "kind": "debuff",
+      "target": "enemy",
+      "bases": [],
+      "percent": 25,
+      "turns": 2,
+      "stat": "speed"
+    },
+    {
+      "id": "4.9",
+      "name": "Phá khiên",
+      "kind": "shield_break",
+      "target": "enemy",
+      "bases": [],
+      "percent": 0,
+      "turns": 2,
+      "description": "Không thể tạo khiên chắn sát thương hoặc khiên HP."
+    },
+    {
+      "id": "4.10",
+      "name": "Giảm critical rate",
+      "kind": "debuff",
+      "target": "enemy",
+      "bases": [],
+      "percent": 10,
+      "turns": 2,
+      "stat": "critical_rate"
+    },
+    {
+      "id": "5.1",
+      "name": "Giải 1 debuff",
+      "kind": "cleanse",
+      "target": "one_ally",
+      "bases": [],
+      "percent": 0,
+      "turns": 0,
+      "description": "Giải một debuff, không giải khống chế.",
+      "cleanseCount": 1,
+      "excludeControl": true
+    },
+    {
+      "id": "5.2",
+      "name": "Xuyên thấu",
+      "kind": "penetration",
+      "target": "self",
+      "bases": [],
+      "percent": 0,
+      "turns": 2,
+      "description": "Bỏ qua 50% phòng thủ vật lý và phép, bỏ qua khiên.",
+      "defIgnorePercent": 50,
+      "bypassShield": true
+    },
+    {
+      "id": "5.3",
+      "name": "Taunt",
+      "kind": "taunt",
+      "target": "self",
+      "bases": [],
+      "percent": 0,
+      "turns": 2,
+      "description": "Thu hút mọi nguồn sát thương; AoE nhận 50% × 5 sát thương.",
+      "aoeMultiplier": 2.5
+    },
+    {
+      "id": "5.4",
+      "name": "Reset Skill Cooldown",
+      "kind": "reset_skill_cooldown",
+      "target": "self",
+      "bases": [],
+      "percent": 0,
+      "turns": 0,
+      "description": "Đưa cooldown cả hai skill của mục tiêu về 0 ngay lập tức."
+    },
+    {
+      "id": "5.5",
+      "name": "Extra Turn",
+      "kind": "extra_turn",
+      "target": "self",
+      "bases": [],
+      "percent": 0,
+      "turns": 0,
+      "description": "Nhận thêm một lượt hành động ngay sau lượt hiện tại."
+    },
+    {
+      "id": "6.1",
+      "name": "Water weakness",
+      "kind": "weakness",
+      "target": "enemy",
+      "bases": [],
+      "percent": 0,
+      "turns": 2,
+      "description": "Chịu thêm 100% sát thương từ nhân vật hệ water.",
+      "weaknessElement": "water",
+      "damageTakenMultiplier": 2
+    },
+    {
+      "id": "6.2",
+      "name": "Fire weakness",
+      "kind": "weakness",
+      "target": "enemy",
+      "bases": [],
+      "percent": 0,
+      "turns": 2,
+      "description": "Chịu thêm 100% sát thương từ nhân vật hệ fire.",
+      "weaknessElement": "fire",
+      "damageTakenMultiplier": 2
+    },
+    {
+      "id": "6.3",
+      "name": "Wood weakness",
+      "kind": "weakness",
+      "target": "enemy",
+      "bases": [],
+      "percent": 0,
+      "turns": 2,
+      "description": "Chịu thêm 100% sát thương từ nhân vật hệ wood.",
+      "weaknessElement": "wood",
+      "damageTakenMultiplier": 2
+    },
+    {
+      "id": "6.4",
+      "name": "Light weakness",
+      "kind": "weakness",
+      "target": "enemy",
+      "bases": [],
+      "percent": 0,
+      "turns": 2,
+      "description": "Chịu thêm 100% sát thương từ nhân vật hệ light.",
+      "weaknessElement": "light",
+      "damageTakenMultiplier": 2
+    },
+    {
+      "id": "6.5",
+      "name": "Dark weakness",
+      "kind": "weakness",
+      "target": "enemy",
+      "bases": [],
+      "percent": 0,
+      "turns": 2,
+      "description": "Chịu thêm 100% sát thương từ nhân vật hệ dark.",
+      "weaknessElement": "dark",
+      "damageTakenMultiplier": 2
+    },
+    {
+      "id": "7.1",
+      "name": "Tăng critical rate",
+      "kind": "buff",
+      "target": "self",
+      "bases": [],
+      "percent": 10,
+      "turns": 2,
+      "stat": "critical_rate"
+    },
+    {
+      "id": "7.2",
+      "name": "Tăng critical damage",
+      "kind": "buff",
+      "target": "self",
+      "bases": [],
+      "percent": 10,
+      "turns": 2,
+      "stat": "critical_damage"
+    },
+    {
+      "id": "7.3",
+      "name": "Tăng DPS",
+      "kind": "buff",
+      "target": "self",
+      "bases": [],
+      "percent": 10,
+      "turns": 2,
+      "stat": "dps"
+    },
+    {
+      "id": "7.4",
+      "name": "Tăng speed",
+      "kind": "buff",
+      "target": "self",
+      "bases": [],
+      "percent": 25,
+      "turns": 2,
+      "stat": "speed"
+    },
+    {
+      "id": "7.5",
+      "name": "Tăng evade",
+      "kind": "buff",
+      "target": "self",
+      "bases": [],
+      "percent": 20,
+      "turns": 2,
+      "stat": "evade"
+    },
+    {
+      "id": "7.6",
+      "name": "Tăng skill evade",
+      "kind": "buff",
+      "target": "self",
+      "bases": [],
+      "percent": 20,
+      "turns": 2,
+      "stat": "skill_evade"
+    },
+    {
+      "id": "7.7",
+      "name": "Phản sát thương vật lý",
+      "kind": "damage_reflect",
+      "target": "self",
+      "bases": [],
+      "percent": 20,
+      "turns": 2,
+      "damageType": "physical"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "u91022-thor",
+      "name": "Hachikuji",
+      "level": 1,
+      "rarity": "R",
+      "type": "strength",
+      "element": "wood",
+      "growth": {
+        "hp": 50,
+        "atk": 3,
+        "magical_atk": 0,
+        "physical_def": 2,
+        "magical_def": 2
+      },
+      "asset": "",
+      "skill": [
+        "sk1143_hachikuji"
+      ],
+      "ability": [],
+      "hp": 2000,
+      "atk": 430,
+      "magical_atk": 0,
+      "dps": 430,
+      "physical_def": 220,
+      "magical_def": 220,
+      "hit_rate": 100,
+      "skill_hit_rate": 100,
+      "speed": 700,
+      "evade": 20,
+      "skill_evade": 20,
+      "critical_rate": 10,
+      "critical_damage": 150,
+      "flipX": true
+    },
+    {
+      "id": "u91044-akira",
+      "name": "Hakira",
+      "level": 1,
+      "rarity": "R",
+      "type": "intelligence",
+      "element": "fire",
+      "growth": {
+        "hp": 30,
+        "atk": 1,
+        "magical_atk": 5,
+        "physical_def": 1,
+        "magical_def": 3
+      },
+      "asset": "",
+      "skill": [
+        "u91044_s1",
+        "u91044_s2"
+      ],
+      "ability": [],
+      "hp": 1750,
+      "atk": 40,
+      "magical_atk": 960,
+      "dps": 356,
+      "physical_def": 98,
+      "magical_def": 120,
+      "hit_rate": 100,
+      "skill_hit_rate": 100,
+      "speed": 720,
+      "evade": 20,
+      "skill_evade": 20,
+      "critical_rate": 10,
+      "critical_damage": 125,
+      "flipX": true
+    },
+    {
+      "id": "u91055-eugene",
+      "name": "Eugene",
+      "level": 1,
+      "rarity": "SR",
+      "type": "agility",
+      "element": "water",
+      "growth": {
+        "hp": 25,
+        "atk": 10,
+        "magical_atk": 0,
+        "physical_def": 3,
+        "magical_def": 1
+      },
+      "asset": "",
+      "skill": [
+        "u91055-eugene_s1",
+        "u91055-eugene_s2"
+      ],
+      "ability": [],
+      "hp": 2640,
+      "atk": 885,
+      "magical_atk": 0,
+      "dps": 974,
+      "physical_def": 112,
+      "magical_def": 76,
+      "hit_rate": 100,
+      "skill_hit_rate": 100,
+      "speed": 910,
+      "evade": 20,
+      "skill_evade": 20,
+      "critical_rate": 25,
+      "critical_damage": 300,
+      "flipX": true
+    }
+  ]
+}

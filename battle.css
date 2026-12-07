@@ -1,0 +1,24 @@
+:root { color-scheme: dark; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body {
+  display: grid;
+  place-items: center;
+  background: #080f18;
+  color: #e8edf3;
+  font: 16px Arial, sans-serif;
+  overscroll-behavior: none;
+}
+canvas {
+  display: block;
+  width: min(100vw, 177.7777778vh);
+  height: auto;
+  max-width: 100vw;
+  max-height: 100vh;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  touch-action: manipulation;
+  box-shadow: 0 0 0 1px #28394a;
+  animation: battle-in 280ms ease-out;
+}
+@keyframes battle-in { from { opacity: .3; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { canvas { animation: none; } }

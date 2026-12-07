@@ -1,0 +1,19 @@
+# RPG Battle / PvE prototype
+
+## Install
+Extract into the root of the existing PixiJS v8/Vite project. The patch contains new files plus `public/data/game-data.json`, which is an exact copy of the user's game-data(2).json. Back up a newer catalog before replacing it. No HomeScreen, Dev Studio or Player implementation is overwritten.
+
+Requires the project's existing modules from earlier patches: `src/game/models.ts` (version 9, self_or_ally, moveToTarget, flipX, extraAnimationAssets), `src/game/Player.ts`, `src/game/MineralPool.ts`, `src/game/teamBuffs.ts`, `src/game/characterAnimations.ts`, `src/lib/sam/` (v1.3 or compatible). Existing public/res assets must remain in place. No additional npm dependencies.
+
+Run `npm run dev`, then open `http://localhost:5173/battle.html` (use the actual Vite port). This is a separate development entry; a production multi-page build must add battle.html to the Vite build inputs. To embed in an existing screen manager, instantiate `new RPGBattleScreen(app.ticker, onExit)`, attach to stage, then await `screen.init()`. Destroy the screen on exit. No automatic HomeScreen navigation changes.
+
+## Rules
+- 5 allies, 5 enemy instances of 3 distinct types: Eugene Lv15, two Hakira Lv12, two Hachikuji Lv13. Each has independent HP, cooldown and status state.
+- Missing ally IDs in the existing `game.player` save are added at random Lv15–20. Already owned characters retain levels/EXP; wallet is untouched. The first existing instance of each of the five catalog characters is used. Roster is persistent; HP, battle state, minerals and cooldowns are not persisted.
+- Round order sorted by effective Speed at start of round. Click an available skill or normal attack, then highlighted target. AoE and self-only skills execute on button press. Cooldown is counted in the acting unit's subsequent turns. Normal attack uses weighted DPS. Skill values come from structured effects rather than description text. Each faction starts with 10 minerals, using existing MineralPool level/capacity/upgrade rules. Restore at end of normal turn, not bonus turn. Extra turns cannot grant another bonus turn (anti-loop rule).
+- Temporary defense formula: raw × 1000/(1000+DEF). Normal and unspecified damage are physical for strength/agility, magical for intelligence. Hit chance = clamp(hit rate – evade,0,100), corresponding skill stats for skills. Crit uses Critical Rate/Damage. Periodic damage ticks at recipient's turn start; heal applies once immediately then remaining ticks. Buffs expire after affected unit's own turns. Reflect uses actual HP damage; cannot reflect reflect.
+- Current encounter supports its relevant effects: damage, DOT, heal/HOT, shield, stat buffs/debuffs, weakness, extra turn, cleanse, reflect; plus applicable abilities Toughees, Berserk, Mineral Restore, Haste, Vampire. Element team buffs use the existing teamBuffs module. Some other rules from the full catalog are not implemented (e.g. revive, damage guard, mineral steal, deployment stun/freeze, shield pierce, last attack, Iron Body, taunt redirection, full charm semantics, generic ability triggers). Not yet a full production combat engine. AI scores available skills and focuses low HP enemies; no network PvP.
+- SAM idle/walk/attack/skill/hit/death sequences; moveToTarget and flipX respected. Missing assets use thumbnail or labeled placeholder. Extra animation played after skill. Visual animation not tested in browser.
+
+## Verification
+Engine/roster strict TypeScript checked against the previous actual project model modules. 30 AI-vs-AI simulated fights ended (23 wins, 7 defeats, no timeout), plus separate tests for roster persistence, requested levels, independent enemy HP and mineral upgrades. UI TypeScript syntax transpiled, not full typechecked against PixiJS (dependency not installed in test environment). No browser rendering tested.
