@@ -35,7 +35,8 @@
       "ability": [
         "18"
       ],
-      "rarity": "SR"
+      "rarity": "SR",
+      "attackMoveToTarget": true
     },
     {
       "id": "u1627e-cony",
@@ -71,7 +72,8 @@
       ],
       "ability": [
         "12"
-      ]
+      ],
+      "attackMoveToTarget": true
     },
     {
       "id": "u1629e-boss",
@@ -107,7 +109,8 @@
       "evade": 30,
       "skill_evade": 30,
       "critical_rate": 20,
-      "critical_damage": 150
+      "critical_damage": 150,
+      "attackMoveToTarget": true
     },
     {
       "id": "u1327e-sally",
@@ -143,7 +146,8 @@
       "evade": 10,
       "skill_evade": 10,
       "critical_rate": 10,
-      "critical_damage": 125
+      "critical_damage": 125,
+      "attackMoveToTarget": true
     },
     {
       "id": "u1430e-moon",
@@ -180,6 +184,110 @@
       "skill_evade": 10,
       "critical_rate": 25,
       "critical_damage": 200
+    },
+    {
+      "id": "u1550e-moon",
+      "name": "Dewy Kappa Moon",
+      "level": 1,
+      "rarity": "SSR",
+      "type": "agility",
+      "element": "dark",
+      "growth": {
+        "hp": 86,
+        "atk": 14,
+        "magical_atk": 0,
+        "physical_def": 4,
+        "magical_def": 2
+      },
+      "asset": "",
+      "skill": [
+        "sk1549_moon",
+        "hsk1549_moon"
+      ],
+      "ability": [
+        "23",
+        "7"
+      ],
+      "hp": 4850,
+      "atk": 942,
+      "magical_atk": 0,
+      "dps": 1036,
+      "physical_def": 156,
+      "magical_def": 102,
+      "hit_rate": 100,
+      "skill_hit_rate": 90,
+      "speed": 710,
+      "evade": 10,
+      "skill_evade": 10,
+      "critical_rate": 25,
+      "critical_damage": 200,
+      "statusCaster": [
+        {
+          "effect_id": "7.4",
+          "percent": 20,
+          "turns": 2,
+          "target": "self"
+        },
+        {
+          "effect_id": "6.5",
+          "percent": 0,
+          "turns": 1,
+          "target": "all_enemies"
+        }
+      ]
+    },
+    {
+      "id": "u1341e-brown",
+      "name": "Light Knight Brown",
+      "level": 1,
+      "rarity": "SSR",
+      "type": "strength",
+      "element": "light",
+      "growth": {
+        "hp": 175,
+        "atk": 10,
+        "magical_atk": 0,
+        "physical_def": 10,
+        "magical_def": 7
+      },
+      "asset": "",
+      "skill": [
+        "sk1340_brown",
+        "hsk1340_brown"
+      ],
+      "ability": [
+        "23",
+        "4"
+      ],
+      "hp": 8650,
+      "atk": 556,
+      "magical_atk": 0,
+      "dps": 556,
+      "physical_def": 558,
+      "magical_def": 375,
+      "hit_rate": 100,
+      "skill_hit_rate": 80,
+      "speed": 854,
+      "evade": 30,
+      "skill_evade": 30,
+      "critical_rate": 20,
+      "critical_damage": 150,
+      "attackMoveToTarget": true,
+      "statusCaster": [
+        {
+          "effect_id": "2.1",
+          "percent": 20,
+          "turns": 3,
+          "basis": "hp",
+          "target": "self"
+        },
+        {
+          "effect_id": "7.6",
+          "percent": 40,
+          "turns": 3,
+          "target": "self"
+        }
+      ]
     }
   ],
   "skills": [
@@ -195,13 +303,13 @@
         {
           "effect_id": "1.4",
           "basis": "hp",
-          "percent": 10,
+          "percent": 20,
           "turns": 0,
           "target": "enemy"
         },
         {
           "effect_id": "4.5",
-          "percent": 10,
+          "percent": 15,
           "turns": 2,
           "target": "enemy"
         }
@@ -241,7 +349,7 @@
         {
           "effect_id": "2.4",
           "basis": "hp",
-          "percent": 50,
+          "percent": 30,
           "turns": 2,
           "target": "self"
         }
@@ -293,6 +401,13 @@
           "percent": 80,
           "turns": 2,
           "target": "enemy"
+        },
+        {
+          "effect_id": "1.1",
+          "percent": 100,
+          "turns": 1,
+          "basis": "atk",
+          "target": "enemy"
         }
       ],
       "extraAnimations": [
@@ -306,6 +421,31 @@
     },
     {
       "id": "sk1628_boss",
+      "name": "Sync Attack!",
+      "asset": "/res/units/u1629e-boss/skill_icon_sk1628_boss.png",
+      "character_id": "u1629e-boss",
+      "cost": 2,
+      "cooldown": 3,
+      "description": "Gây sát thương trực tiếp hệ số 125% ATK cho 1 kẻ địch\nLiên tục gây sát thương hệ số 7% HP cho 1 kẻ địch (2 lượt)",
+      "effects": [
+        {
+          "effect_id": "1.4",
+          "percent": 7,
+          "turns": 2,
+          "basis": "hp",
+          "target": "enemy"
+        },
+        {
+          "effect_id": "1.1",
+          "percent": 125,
+          "turns": 1,
+          "basis": "atk",
+          "target": "enemy"
+        }
+      ]
+    },
+    {
+      "id": "hsk1628_boss",
       "name": "Fusion!",
       "asset": "/res/units/u1629e-boss/skill_icon_hsk1628_boss.png",
       "character_id": "u1629e-boss",
@@ -338,31 +478,6 @@
       }
     },
     {
-      "id": "hsk1628_boss",
-      "name": "Sync Attack!",
-      "asset": "/res/units/u1629e-boss/skill_icon_sk1628_boss.png",
-      "character_id": "u1629e-boss",
-      "cost": 2,
-      "cooldown": 3,
-      "description": "Gây sát thương trực tiếp hệ số 125% ATK cho 1 kẻ địch\nLiên tục gây sát thương hệ số 7% HP cho 1 kẻ địch (2 lượt)",
-      "effects": [
-        {
-          "effect_id": "1.4",
-          "percent": 7,
-          "turns": 2,
-          "basis": "hp",
-          "target": "enemy"
-        },
-        {
-          "effect_id": "1.1",
-          "percent": 125,
-          "turns": 1,
-          "basis": "atk",
-          "target": "enemy"
-        }
-      ]
-    },
-    {
       "id": "sk1326_sally",
       "name": "Bite!",
       "asset": "/res/units/u1327e-sally/skill_icon_sk1326_sally.png",
@@ -373,14 +488,14 @@
       "effects": [
         {
           "effect_id": "1.2",
-          "percent": 125,
+          "percent": 150,
           "turns": 1,
           "basis": "magical_atk",
           "target": "all_enemies"
         },
         {
           "effect_id": "4.8",
-          "percent": 10,
+          "percent": 15,
           "turns": 2,
           "target": "all_enemies"
         }
@@ -393,7 +508,7 @@
         "effects": [
           {
             "effect_id": "1.2",
-            "percent": 150,
+            "percent": 200,
             "turns": 1,
             "basis": "magical_atk",
             "target": "all_enemies"
@@ -610,6 +725,305 @@
           "target": "self"
         }
       ]
+    },
+    {
+      "id": "sk1549_moon",
+      "name": "Kappa Shell",
+      "asset": "/res/units/u1550e-moon/skill_icon_sk1549_moon.png",
+      "character_id": "u1550e-moon",
+      "cost": 3,
+      "cooldown": 3,
+      "description": "Gây 250% ATK sát thương.\nÁp dụng \"Âm ám\" (2 lượt)",
+      "effects": [
+        {
+          "effect_id": "1.1",
+          "percent": 200,
+          "turns": 0,
+          "basis": "atk",
+          "target": "all_enemies"
+        },
+        {
+          "effect_id": "6.5",
+          "percent": 0,
+          "turns": 2,
+          "target": "all_enemies"
+        }
+      ]
+    },
+    {
+      "id": "hsk1549_moon",
+      "name": "Kappa Jewel",
+      "asset": "/res/units/u1550e-moon/skill_icon_hsk1549_moon.png",
+      "character_id": "u1550e-moon",
+      "cost": 2,
+      "cooldown": 2,
+      "description": "Tăng cho bản thân 40% tỉ lệ chí mạng và 20% DPS (2 lượt)",
+      "effects": [
+        {
+          "effect_id": "7.1",
+          "percent": 35,
+          "turns": 2,
+          "target": "self"
+        },
+        {
+          "effect_id": "1.3",
+          "percent": 15,
+          "turns": 1,
+          "basis": "dps",
+          "target": "enemy"
+        }
+      ],
+      "upgrade": {
+        "level": 160,
+        "cost": 2,
+        "cooldown": 2,
+        "description": "Tăng cho bản thân 40% tỉ lệ chí mạng, tăng 40% DPS sát thương chí mạng (2 lượt)",
+        "effects": [
+          {
+            "effect_id": "7.1",
+            "percent": 35,
+            "turns": 2,
+            "target": "self"
+          },
+          {
+            "effect_id": "7.2",
+            "percent": 200,
+            "turns": 2,
+            "target": "self"
+          },
+          {
+            "effect_id": "1.3",
+            "percent": 30,
+            "turns": 2,
+            "basis": "dps",
+            "target": "enemy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "u40013-moon-s1",
+      "name": "Skill 1",
+      "asset": "/res/units/u40013-moon/skill_icon_sk1143_hachikuji.png",
+      "character_id": "u40013-moon",
+      "cost": 1,
+      "cooldown": 2,
+      "description": "",
+      "effects": [
+        {
+          "effect_id": "5.4",
+          "percent": 0,
+          "turns": 0,
+          "target": "all_allies"
+        },
+        {
+          "effect_id": "7.7",
+          "percent": 50,
+          "turns": 3,
+          "target": "all_allies"
+        },
+        {
+          "effect_id": "7.5",
+          "percent": 20,
+          "turns": 2,
+          "target": "all_allies"
+        }
+      ]
+    },
+    {
+      "id": "u40013-moon-s2",
+      "name": "Skill 2",
+      "asset": "/res/units/u40013-moon/skill_icon_sk1143_hachikuji.png",
+      "character_id": "u40013-moon",
+      "cost": 4,
+      "cooldown": 2,
+      "description": "",
+      "effects": [
+        {
+          "effect_id": "3.3",
+          "percent": 0,
+          "turns": 2,
+          "target": "enemy"
+        },
+        {
+          "effect_id": "1.2",
+          "percent": 75,
+          "turns": 3,
+          "basis": "magical_atk",
+          "target": "all_enemies"
+        },
+        {
+          "effect_id": "2.4",
+          "percent": 150,
+          "turns": 2,
+          "basis": "magical_atk",
+          "target": "all_allies"
+        }
+      ],
+      "extraAnimations": [],
+      "upgrade": {
+        "level": 160,
+        "cost": 4,
+        "cooldown": 0,
+        "description": "",
+        "effects": [
+          {
+            "effect_id": "3.3",
+            "percent": 0,
+            "turns": 2,
+            "target": "enemy"
+          },
+          {
+            "effect_id": "1.2",
+            "percent": 100,
+            "turns": 3,
+            "basis": "magical_atk",
+            "target": "all_enemies"
+          },
+          {
+            "effect_id": "2.4",
+            "percent": 200,
+            "turns": 2,
+            "basis": "magical_atk",
+            "target": "all_allies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sk1340_brown",
+      "name": "Advance!",
+      "asset": "/res/units/u1341e-brown/skill_icon_sk1340_brown.png",
+      "character_id": "u1341e-brown",
+      "cost": 2,
+      "cooldown": 3,
+      "description": "",
+      "effects": [
+        {
+          "effect_id": "1.4",
+          "percent": 10,
+          "turns": 0,
+          "basis": "hp",
+          "target": "enemy"
+        },
+        {
+          "effect_id": "3.1",
+          "percent": 0,
+          "turns": 1,
+          "target": "enemy"
+        }
+      ],
+      "moveToTarget": true
+    },
+    {
+      "id": "hsk1340_brown",
+      "name": "By the Power of Light!",
+      "asset": "",
+      "character_id": "u1341e-brown",
+      "cost": 3,
+      "cooldown": 3,
+      "description": "",
+      "effects": [
+        {
+          "effect_id": "5.3",
+          "percent": 0,
+          "turns": 3,
+          "target": "self"
+        },
+        {
+          "effect_id": "2.1",
+          "percent": 20,
+          "turns": 3,
+          "basis": "hp",
+          "target": "self"
+        }
+      ],
+      "upgrade": {
+        "level": 160,
+        "cost": 3,
+        "cooldown": 3,
+        "description": "",
+        "effects": [
+          {
+            "effect_id": "5.3",
+            "percent": 0,
+            "turns": 3,
+            "target": "self"
+          },
+          {
+            "effect_id": "2.1",
+            "percent": 20,
+            "turns": 3,
+            "basis": "hp",
+            "target": "self"
+          },
+          {
+            "effect_id": "7.7",
+            "percent": 20,
+            "turns": 3,
+            "target": "self"
+          }
+        ]
+      }
+    },
+    {
+      "id": "u90236-drpaimon_1",
+      "name": "Skill 1",
+      "asset": "",
+      "character_id": "u90236-drpaimon",
+      "cost": 2,
+      "cooldown": 2,
+      "description": "",
+      "effects": [
+        {
+          "effect_id": "1.4",
+          "percent": 5,
+          "turns": 0,
+          "basis": "hp",
+          "target": "all_enemies"
+        },
+        {
+          "effect_id": "5.3",
+          "percent": 0,
+          "turns": 2,
+          "target": "self"
+        },
+        {
+          "effect_id": "2.4",
+          "percent": 20,
+          "turns": 2,
+          "basis": "hp",
+          "target": "self"
+        }
+      ],
+      "upgrade": {
+        "level": 160,
+        "cost": 3,
+        "cooldown": 3,
+        "description": "",
+        "effects": [
+          {
+            "effect_id": "1.4",
+            "percent": 7,
+            "turns": 0,
+            "basis": "hp",
+            "target": "all_enemies"
+          },
+          {
+            "effect_id": "5.3",
+            "percent": 0,
+            "turns": 3,
+            "target": "self"
+          },
+          {
+            "effect_id": "2.4",
+            "percent": 20,
+            "turns": 3,
+            "basis": "hp",
+            "target": "self"
+          }
+        ]
+      }
     }
   ],
   "abilities": [
@@ -967,6 +1381,19 @@
           "percent": 70
         }
       ]
+    },
+    {
+      "id": "23",
+      "name": "Status Caster",
+      "asset": "",
+      "description": "Khi bắt đầu trận, nhận thêm các hiệu ứng được chọn riêng cho từng nhân vật (chỉnh ở mục Status Caster của nhân vật).",
+      "cooldown": 0,
+      "trigger": "battle_start",
+      "rules": [
+        {
+          "kind": "status_caster"
+        }
+      ]
     }
   ],
   "effects": [
@@ -1033,7 +1460,16 @@
       "percent": 100,
       "turns": 2,
       "periodic": true,
-      "damageType": "physical"
+      "damageType": "physical",
+      "asset": "/res/effects/explosion.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "1.6",
@@ -1046,7 +1482,16 @@
       "percent": 100,
       "turns": 2,
       "periodic": true,
-      "damageType": "magical"
+      "damageType": "magical",
+      "asset": "/res/effects/explosion.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "1.7",
@@ -1059,7 +1504,16 @@
       "percent": 100,
       "turns": 2,
       "periodic": true,
-      "damageType": "unspecified"
+      "damageType": "unspecified",
+      "asset": "/res/effects/explosion.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "2.1",
@@ -1073,7 +1527,16 @@
       ],
       "percent": 20,
       "turns": 2,
-      "periodic": true
+      "periodic": true,
+      "asset": "/res/effects/plus.png",
+      "iconCompose": {
+        "category": "buff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "2.4",
@@ -1087,7 +1550,16 @@
       ],
       "percent": 20,
       "turns": 2,
-      "periodic": false
+      "periodic": false,
+      "asset": "/res/effects/shield.png",
+      "iconCompose": {
+        "category": "buff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "2.7",
@@ -1096,7 +1568,16 @@
       "target": "self",
       "bases": [],
       "percent": 100,
-      "turns": 2
+      "turns": 2,
+      "asset": "/res/effects/ghost.png",
+      "iconCompose": {
+        "category": "buff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "2.8",
@@ -1105,7 +1586,16 @@
       "target": "self",
       "bases": [],
       "percent": 200,
-      "turns": 2
+      "turns": 2,
+      "asset": "/res/effects/plus.png",
+      "iconCompose": {
+        "category": "buff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "3.1",
@@ -1115,7 +1605,16 @@
       "bases": [],
       "percent": 0,
       "turns": 1,
-      "control": "stun"
+      "control": "stun",
+      "asset": "/res/effects/dazed.png",
+      "iconCompose": {
+        "category": "control",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "3.2",
@@ -1125,7 +1624,16 @@
       "bases": [],
       "percent": 0,
       "turns": 1,
-      "control": "silence"
+      "control": "silence",
+      "asset": "/res/effects/ghost.png",
+      "iconCompose": {
+        "category": "control",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "3.3",
@@ -1135,7 +1643,16 @@
       "bases": [],
       "percent": 0,
       "turns": 1,
-      "control": "charm"
+      "control": "charm",
+      "asset": "/res/effects/question-sign.png",
+      "iconCompose": {
+        "category": "control",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "4.1",
@@ -1145,7 +1662,16 @@
       "bases": [],
       "percent": 25,
       "turns": 2,
-      "stat": "physical_def"
+      "stat": "physical_def",
+      "asset": "/res/effects/shield.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "4.2",
@@ -1155,7 +1681,16 @@
       "bases": [],
       "percent": 25,
       "turns": 2,
-      "stat": "magical_def"
+      "stat": "magical_def",
+      "asset": "/res/effects/shield.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "4.3",
@@ -1165,7 +1700,16 @@
       "bases": [],
       "percent": 25,
       "turns": 2,
-      "stat": "evade"
+      "stat": "evade",
+      "asset": "/res/effects/ghost.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "4.4",
@@ -1175,7 +1719,16 @@
       "bases": [],
       "percent": 25,
       "turns": 2,
-      "stat": "skill_evade"
+      "stat": "skill_evade",
+      "asset": "/res/effects/ghost.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "4.5",
@@ -1185,7 +1738,16 @@
       "bases": [],
       "percent": 25,
       "turns": 2,
-      "stat": "hit_rate"
+      "stat": "hit_rate",
+      "asset": "/res/effects/question-sign.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "4.6",
@@ -1195,7 +1757,16 @@
       "bases": [],
       "percent": 25,
       "turns": 2,
-      "stat": "skill_hit_rate"
+      "stat": "skill_hit_rate",
+      "asset": "/res/effects/question-sign.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "4.7",
@@ -1205,7 +1776,16 @@
       "bases": [],
       "percent": 25,
       "turns": 2,
-      "stat": "healing_received"
+      "stat": "healing_received",
+      "asset": "/res/effects/plus.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "4.8",
@@ -1215,7 +1795,16 @@
       "bases": [],
       "percent": 25,
       "turns": 2,
-      "stat": "speed"
+      "stat": "speed",
+      "asset": "/res/effects/dazed.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "4.9",
@@ -1225,7 +1814,16 @@
       "bases": [],
       "percent": 0,
       "turns": 2,
-      "description": "Không thể tạo khiên chắn sát thương hoặc khiên HP."
+      "description": "Không thể tạo khiên chắn sát thương hoặc khiên HP.",
+      "asset": "/res/effects/shield.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "4.10",
@@ -1235,7 +1833,16 @@
       "bases": [],
       "percent": 10,
       "turns": 2,
-      "stat": "critical_rate"
+      "stat": "critical_rate",
+      "asset": "/res/effects/explosion.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "5.1",
@@ -1293,6 +1900,37 @@
       "description": "Nhận thêm một lượt hành động ngay sau lượt hiện tại."
     },
     {
+      "id": "5.6",
+      "name": "Hồi mineral ngay",
+      "kind": "mineral_restore",
+      "target": "self",
+      "bases": [],
+      "percent": 2,
+      "turns": 0,
+      "description": "Hồi {x} mineral cho phe ta ngay lập tức. {x} = trường Hệ số."
+    },
+    {
+      "id": "5.7",
+      "name": "Hồi mineral theo lượt",
+      "kind": "mineral_restore",
+      "target": "self",
+      "bases": [],
+      "percent": 1,
+      "turns": 2,
+      "periodic": true,
+      "description": "Hồi {x} mineral cho phe ta vào đầu mỗi lượt của người mang hiệu ứng, kéo dài {y} lượt. {x} = Hệ số, {y} = Số lượt."
+    },
+    {
+      "id": "5.8",
+      "name": "Hóa giải khống chế",
+      "kind": "cleanse_control",
+      "target": "self_or_ally",
+      "bases": [],
+      "percent": 0,
+      "turns": 0,
+      "description": "Hóa giải ngay lập tức mọi khống chế (Choáng, Câm lặng, Mê hoặc) đang có trên mục tiêu."
+    },
+    {
       "id": "6.1",
       "name": "Water weakness",
       "kind": "weakness",
@@ -1302,7 +1940,16 @@
       "turns": 2,
       "description": "Chịu thêm 100% sát thương từ nhân vật hệ water.",
       "weaknessElement": "water",
-      "damageTakenMultiplier": 2
+      "damageTakenMultiplier": 2,
+      "asset": "/res/element/water.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "6.2",
@@ -1314,7 +1961,16 @@
       "turns": 2,
       "description": "Chịu thêm 100% sát thương từ nhân vật hệ fire.",
       "weaknessElement": "fire",
-      "damageTakenMultiplier": 2
+      "damageTakenMultiplier": 2,
+      "asset": "/res/element/fire.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "6.3",
@@ -1326,7 +1982,16 @@
       "turns": 2,
       "description": "Chịu thêm 100% sát thương từ nhân vật hệ wood.",
       "weaknessElement": "wood",
-      "damageTakenMultiplier": 2
+      "damageTakenMultiplier": 2,
+      "asset": "/res/effects/wood.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "6.4",
@@ -1338,7 +2003,16 @@
       "turns": 2,
       "description": "Chịu thêm 100% sát thương từ nhân vật hệ light.",
       "weaknessElement": "light",
-      "damageTakenMultiplier": 2
+      "damageTakenMultiplier": 2,
+      "asset": "/res/element/light.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "6.5",
@@ -1350,7 +2024,16 @@
       "turns": 2,
       "description": "Chịu thêm 100% sát thương từ nhân vật hệ dark.",
       "weaknessElement": "dark",
-      "damageTakenMultiplier": 2
+      "damageTakenMultiplier": 2,
+      "asset": "/res/element/dark.png",
+      "iconCompose": {
+        "category": "debuff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "7.1",
@@ -1360,7 +2043,16 @@
       "bases": [],
       "percent": 10,
       "turns": 2,
-      "stat": "critical_rate"
+      "stat": "critical_rate",
+      "asset": "/res/effects/explosion.png",
+      "iconCompose": {
+        "category": "buff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "7.2",
@@ -1370,7 +2062,16 @@
       "bases": [],
       "percent": 10,
       "turns": 2,
-      "stat": "critical_damage"
+      "stat": "critical_damage",
+      "asset": "/res/effects/explosion.png",
+      "iconCompose": {
+        "category": "buff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "7.3",
@@ -1380,7 +2081,16 @@
       "bases": [],
       "percent": 10,
       "turns": 2,
-      "stat": "dps"
+      "stat": "dps",
+      "asset": "/res/effects/explosion.png",
+      "iconCompose": {
+        "category": "buff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "7.4",
@@ -1390,7 +2100,16 @@
       "bases": [],
       "percent": 25,
       "turns": 2,
-      "stat": "speed"
+      "stat": "speed",
+      "asset": "/res/effects/explosion.png",
+      "iconCompose": {
+        "category": "buff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "7.5",
@@ -1400,7 +2119,16 @@
       "bases": [],
       "percent": 20,
       "turns": 2,
-      "stat": "evade"
+      "stat": "evade",
+      "asset": "/res/effects/ghost.png",
+      "iconCompose": {
+        "category": "buff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "7.6",
@@ -1410,7 +2138,16 @@
       "bases": [],
       "percent": 20,
       "turns": 2,
-      "stat": "skill_evade"
+      "stat": "skill_evade",
+      "asset": "/res/effects/ghost.png",
+      "iconCompose": {
+        "category": "buff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
     },
     {
       "id": "7.7",
@@ -1420,7 +2157,26 @@
       "bases": [],
       "percent": 20,
       "turns": 2,
-      "damageType": "physical"
+      "damageType": "physical",
+      "asset": "/res/effects/mirror-image.png",
+      "iconCompose": {
+        "category": "buff",
+        "scale": 0.72,
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "opacity": 1
+      }
+    },
+    {
+      "id": "7.8",
+      "name": "Miễn nhiễm khống chế",
+      "kind": "control_immunity",
+      "target": "self",
+      "bases": [],
+      "percent": 0,
+      "turns": 2,
+      "description": "Miễn nhiễm mọi khống chế (Choáng, Câm lặng, Mê hoặc) trong {y} lượt."
     }
   ],
   "enemies": [
@@ -1527,6 +2283,90 @@
       "critical_rate": 25,
       "critical_damage": 300,
       "flipX": true
+    },
+    {
+      "id": "u40013-moon",
+      "name": "Macho Moon",
+      "level": 1,
+      "rarity": "SSR",
+      "type": "intelligence",
+      "element": "dark",
+      "growth": {
+        "hp": 73,
+        "atk": 1,
+        "magical_atk": 15,
+        "physical_def": 2,
+        "magical_def": 5
+      },
+      "asset": "",
+      "skill": [
+        "u40013-moon-s1",
+        "u40013-moon-s2"
+      ],
+      "ability": [
+        "23",
+        "19"
+      ],
+      "hp": 4460,
+      "atk": 160,
+      "magical_atk": 1530,
+      "dps": 616,
+      "physical_def": 143,
+      "magical_def": 210,
+      "hit_rate": 100,
+      "skill_hit_rate": 100,
+      "speed": 946,
+      "evade": 20,
+      "skill_evade": 20,
+      "critical_rate": 10,
+      "critical_damage": 125,
+      "flipX": true,
+      "statusCaster": [
+        {
+          "effect_id": "4.9",
+          "percent": 0,
+          "turns": 1,
+          "target": "all_enemies"
+        }
+      ]
+    },
+    {
+      "id": "u90236-drpaimon",
+      "name": "Dr. Paimon",
+      "level": 1,
+      "rarity": "SSR",
+      "type": "strength",
+      "element": "light",
+      "growth": {
+        "hp": 225,
+        "atk": 5,
+        "magical_atk": 0,
+        "physical_def": 12,
+        "magical_def": 10
+      },
+      "asset": "",
+      "skill": [
+        "u90236-drpaimon_1"
+      ],
+      "ability": [
+        "15",
+        "18"
+      ],
+      "hp": 9120,
+      "atk": 336,
+      "magical_atk": 0,
+      "dps": 336,
+      "physical_def": 413,
+      "magical_def": 400,
+      "hit_rate": 100,
+      "skill_hit_rate": 80,
+      "speed": 854,
+      "evade": 30,
+      "skill_evade": 30,
+      "critical_rate": 20,
+      "critical_damage": 150,
+      "flipX": true,
+      "attackMoveToTarget": true
     }
   ]
 }

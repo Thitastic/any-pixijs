@@ -11,8 +11,13 @@ import { SamMenuButton, type SamMenuButtonOptions } from '../components/SamMenuB
 const GAME_WIDTH = 1920;
 const GAME_HEIGHT = 1080;
 
+export interface HomeScreenOptions {
+    onOpenMainStage?: () => void;
+}
+
 export class HomeScreen extends Container {
     private ticker: Ticker;
+    private onOpenMainStage?: () => void;
     private player: Player;
     private unsubscribePlayer: () => void;
     private currencyLayer = new Container();
@@ -24,9 +29,10 @@ export class HomeScreen extends Container {
     private deckLayer = new Container();
     readonly standings: CharacterStanding[] = [];
 
-    constructor(ticker: Ticker = Ticker.shared) {
+    constructor(ticker: Ticker = Ticker.shared, options: HomeScreenOptions = {}) {
         super();
         this.ticker = ticker;
+        this.onOpenMainStage = options.onOpenMainStage;
         this.player = Player.open();
         this.unsubscribePlayer = this.player.subscribe(() => {
             for (const [type, bar] of this.currencyBars) {
@@ -94,7 +100,6 @@ export class HomeScreen extends Container {
     }
 
     private async loadStandings(): Promise<void> {
-        // Pixi coordinates: y increases downwards, independent of SAM menu coordinates.
         const slots = Array.from({ length: 5 }, (_, i) => {
             const slot = new CharacterStanding({ level: null, width: 220 }, this.ticker);
             slot.position.set(GAME_WIDTH / 2 + (i - 2) * 260, 730);
@@ -116,7 +121,6 @@ export class HomeScreen extends Container {
         this.unsubscribePlayer();
         for (const slot of this.standings) slot.destroy();
         this.standings.length = 0;
-        // Explicitly call menu destroy to unregister their ticker callbacks.
         for (const menu of [...this.contentLayer.children]) menu.destroy();
         for (const profile of [...this.profileLayer.children]) profile.destroy();
         for (const bar of this.currencyBars.values()) bar.destroy();
@@ -158,7 +162,7 @@ export class HomeScreen extends Container {
                 scale: 1,
                 speed: 1,
                 mode: 'basic',
-                onSelect: () => console.log('Open Main Stage'),
+                onSelect: () => this.onOpenMainStage?.(),
             },
             {
                 path: '/res/h_menu_gacha/h_menu_gacha',
@@ -172,7 +176,6 @@ export class HomeScreen extends Container {
             },
         ];
         const buttons = await Promise.all(menus.map(options => this.loadMenuButton(options)));
-        // Keep layer order consistent with configuration, regardless of load time.
         for (const button of buttons) this.contentLayer.addChild(button);
     }
 }

@@ -39,3 +39,13 @@ main{grid-template-columns:220px minmax(320px,1fr) minmax(350px,480px)}.preview{
 @media(min-width:1200px){body>main{grid-template-columns:300px minmax(0,1fr) minmax(320px,420px);grid-template-rows:minmax(0,1fr)}main>aside:first-child{grid-row:auto}.preview{grid-column:auto}}
 @media(min-width:651px) and (max-width:1199px){body>main{grid-template-columns:260px minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}main>aside:first-child{grid-row:1/3}.preview{grid-column:2}}
 @media(max-width:850px){.skill-link{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.effect-composer{display:grid;gap:12px}
+.effect-composer-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.effect-composer-header h2{margin:0}
+.effect-composer-stage{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.effect-composer-main-preview,.effect-composer-mini-list>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.effect-composer-mini-list{display:flex;align-items:flex-end;gap:16px}
+.effect-composer-stage canvas{border:1px dashed var(--line);border-radius:8px;background-color:#111722;background-image:linear-gradient(45deg,#1b2434 25%,transparent 25%),linear-gradient(-45deg,#1b2434 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2434 75%),linear-gradient(-45deg,transparent 75%,#1b2434 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+.effect-bg-btn{display:inline-flex;align-items:center;gap:8px}
+.effect-bg-btn img{width:24px;height:24px;object-fit:contain}

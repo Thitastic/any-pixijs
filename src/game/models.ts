@@ -447,6 +447,10 @@ const STANDARD_EFFECTS: EffectDefinition[] = [
  {id:'7.5',name:'Tăng evade',kind:'buff',target:'self',bases:[],percent:20,turns:2,stat:'evade'},
  {id:'7.6',name:'Tăng skill evade',kind:'buff',target:'self',bases:[],percent:20,turns:2,stat:'skill_evade'},
  {id:'7.7',name:'Phản sát thương vật lý',kind:'damage_reflect',target:'self',bases:[],percent:20,turns:2,damageType:'physical'},
+ {id:'5.6',name:'Hồi mineral ngay',kind:'mineral_restore',target:'self',bases:[],percent:2,turns:0,description:'Hồi {x} mineral cho phe ta ngay lập tức. {x} = trường Hệ số.'},
+ {id:'5.7',name:'Hồi mineral theo lượt',kind:'mineral_restore',target:'self',bases:[],percent:1,turns:2,periodic:true,description:'Hồi {x} mineral cho phe ta vào đầu mỗi lượt của người mang hiệu ứng, kéo dài {y} lượt. {x} = Hệ số, {y} = Số lượt.'},
+ {id:'5.8',name:'Hóa giải khống chế',kind:'cleanse_control',target:'self_or_ally',bases:[],percent:0,turns:0,description:'Hóa giải ngay lập tức mọi khống chế (Choáng, Câm lặng, Mê hoặc) đang có trên mục tiêu.'},
+ {id:'7.8',name:'Miễn nhiễm khống chế',kind:'control_immunity',target:'self',bases:[],percent:0,turns:2,description:'Miễn nhiễm mọi khống chế (Choáng, Câm lặng, Mê hoặc) trong {y} lượt.'},
 ];
 export function migrateGameData(d: GameData): GameData {
  d.enemies ??= [];
@@ -486,6 +490,7 @@ export function migrateGameData(d: GameData): GameData {
  }};
  for(const skill of d.skills ?? []) {migrate(skill.effects); if(skill.upgrade?.effects) migrate(skill.upgrade.effects);}
  for(const ability of d.abilities ?? []) for(const rule of ability.rules ?? []) if(rule.kind==='effect') migrate([rule.effect]);
+ for(const c of [...(d.characters ?? []),...(d.enemies ?? [])]) if(c.statusCaster) migrate(c.statusCaster);
  // Consolidate definitions only after migrating all references.
  for(const [id, name] of [['2.1','Hồi máu'],['2.4','Lá chắn']]) {
   let def=d.effects.find(x=>x.id===id);
@@ -520,8 +525,8 @@ export function migrateGameData(d: GameData): GameData {
  d.version=9; return d;
 }
 export type Asset = string;
-export type EffectKind = 'damage' | 'heal' | 'shield' | 'immunity' | 'max_hp' | 'control' | 'debuff' | 'shield_break' | 'cleanse' | 'penetration' | 'taunt' | 'weakness' | 'buff' | 'reset_skill_cooldown' | 'extra_turn' | 'damage_reflect';
-export interface EffectDefinition { description?:string; cleanseCount?:number; excludeControl?:boolean; defIgnorePercent?:number; bypassShield?:boolean; aoeMultiplier?:number; weaknessElement?:Element; damageTakenMultiplier?:number; id: string; name: string; kind: EffectKind; target: Target; bases: Basis[]; percent: number; turns: number; stat?: Stat | 'healing_received'; control?: 'stun'|'silence'|'charm'; periodic?: boolean; damageType?: 'physical'|'magical'|'unspecified'; }
+export type EffectKind = 'damage' | 'heal' | 'shield' | 'immunity' | 'max_hp' | 'control' | 'debuff' | 'shield_break' | 'cleanse' | 'penetration' | 'taunt' | 'weakness' | 'buff' | 'reset_skill_cooldown' | 'extra_turn' | 'damage_reflect' | 'mineral_restore' | 'cleanse_control' | 'control_immunity';
+export interface EffectDefinition { asset?:Asset; description?:string; cleanseCount?:number; excludeControl?:boolean; defIgnorePercent?:number; bypassShield?:boolean; aoeMultiplier?:number; weaknessElement?:Element; damageTakenMultiplier?:number; id: string; name: string; kind: EffectKind; target: Target; bases: Basis[]; percent: number; turns: number; stat?: Stat | 'healing_received'; control?: 'stun'|'silence'|'charm'; periodic?: boolean; damageType?: 'physical'|'magical'|'unspecified'; }
 export interface EffectSpec { effect_id: string; percent: number; turns: number; basis?: Basis; target?: Target; }
 export interface SkillExtraAnimation { asset: string; clip?: string; x?: number; y?: number; scale?: number; }
 export function extraAnimationAssets(path:string) {
@@ -553,6 +558,7 @@ export type AbilityRule =
   | { kind:'until_first_turn_immunity'; damageImmune:boolean }
   | { kind:'speed_boost'; percent:number }
   | { kind:'skill_evade_boost'; percent:number }
+  | { kind:'status_caster' } // hiệu ứng nhận khi kích hoạt lấy từ CharacterData.statusCaster (riêng từng nhân vật)
   | { kind:'effect'; effect:EffectSpec };
 export interface AbilityData { id:string; name:string; asset:Asset; description:string; cooldown:number; trigger:Trigger; rules:AbilityRule[]; }
 export const BARRIER_ABILITIES: AbilityData[] = [
@@ -574,12 +580,15 @@ export const EXTRA_ABILITY_PRESETS: AbilityData[] = [
  {id:'18',name:'Toughees',asset:'',description:'Khi bắt đầu trận, nhận khiên bằng 20% HP tối đa.',cooldown:0,trigger:'battle_start',rules:[{kind:'initial_shield',maxHpPercent:20}]},
  {id:'19',name:'Covert Action',asset:'',description:'Miễn sát thương từ đầu trận đến ngay trước khi bắt đầu lượt đầu tiên của bản thân.',cooldown:0,trigger:'battle_start',rules:[{kind:'until_first_turn_immunity',damageImmune:true}]},
  {id:'20',name:'Haste',asset:'',description:'Tăng Speed bản thân 25%.',cooldown:0,trigger:'passive',rules:[{kind:'speed_boost',percent:25}]},
+ {id:'23',name:'Status Caster',asset:'',description:'Khi bắt đầu trận, nhận thêm các hiệu ứng được chọn riêng cho từng nhân vật (chỉnh ở mục Status Caster của nhân vật).',cooldown:0,trigger:'battle_start',rules:[{kind:'status_caster'}]},
 ];
 export const EXTRA_EFFECT_PRESETS: EffectDefinition[] = [
  {id:'5.4',name:'Reset Skill Cooldown',kind:'reset_skill_cooldown',target:'self',bases:[],percent:0,turns:0,description:'Đưa cooldown cả hai skill của mục tiêu về 0 ngay lập tức.'},
  {id:'5.5',name:'Extra Turn',kind:'extra_turn',target:'self',bases:[],percent:0,turns:0,description:'Nhận thêm một lượt hành động ngay sau lượt hiện tại.'},
 ];
-export function isInstantEffect(kind:EffectKind):boolean {return kind==='reset_skill_cooldown'||kind==='extra_turn';}
+export function isInstantEffect(kind:EffectKind):boolean {return kind==='reset_skill_cooldown'||kind==='extra_turn'||kind==='cleanse_control';}
+/** Tức thời theo định nghĩa: gồm các kind tức thời và 'Hồi mineral ngay' (mineral_restore không periodic). Hệ số của loại này mang số mineral nên không bắt buộc = 0. */
+export function isInstantDef(def:{kind:EffectKind; periodic?:boolean}|undefined):boolean {return Boolean(def)&&(isInstantEffect(def!.kind)||(def!.kind==='mineral_restore'&&!def!.periodic));}
 export function addExtraCombatPresets(d:GameData):{added:number; conflicts:string[]} {
  let added=0; const conflicts:string[]=[];
  for(const a of EXTRA_ABILITY_PRESETS){
@@ -594,7 +603,7 @@ export function addExtraCombatPresets(d:GameData):{added:number; conflicts:strin
  }
  d.effects.sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));return {added,conflicts};
 }
-export interface CharacterData extends Stats { flipX?: boolean; attackMoveToTarget?: boolean; rarity:Rarity; type:CharacterType; element:Element; growth:Growth; id:string; name:string; level:number; asset:Asset; skill:string[]; ability:string[]; }
+export interface CharacterData extends Stats { flipX?: boolean; attackMoveToTarget?: boolean; rarity:Rarity; type:CharacterType; element:Element; growth:Growth; id:string; name:string; level:number; asset:Asset; skill:string[]; ability:string[]; /** Hiệu ứng riêng của nhân vật cho ability Status Caster. */ statusCaster?:EffectSpec[]; }
 export type EnemyData = CharacterData;
 export interface GameData { version:number; characters:CharacterData[]; enemies:EnemyData[]; skills:SkillData[]; abilities:AbilityData[]; effects:EffectDefinition[]; }
 export class Effect { readonly definition:EffectDefinition; constructor(definition:EffectDefinition) {this.definition=definition;} resolve(spec:EffectSpec, caster:Stats) { const basis=spec.basis ?? this.definition.bases[0]; return basis ? caster[basis]*spec.percent/100 : spec.percent; } }
@@ -616,16 +625,37 @@ export function validate(d:GameData):string[]{
  for(const key of ['characters','enemies','skills','abilities','effects'] as const){const ids=new Set<string>();for(const item of d[key]){if(typeof item.id!=='string'||!item.id.trim()||ids.has(item.id))fail(`${key}: invalid/duplicate ID ${item.id}`);ids.add(item.id);if(!item.name?.trim())fail(`${key}/${item.id}: missing name`);}}
  const nonneg=(v:number)=>Number.isFinite(v)&&v>=0;
  const integer=(v:number)=>nonneg(v)&&Number.isInteger(v);
- const specs=(list:EffectSpec[],owner:string)=>{if(!Array.isArray(list)){fail(`${owner}: effects must be array`);return;}for(const e of list){const def=d.effects.find(x=>x.id===e.effect_id);if(!def){fail(`${owner}: missing effect ${e.effect_id}`);continue;}if(!TARGETS.includes(effectTarget(e,def)))fail(`${owner}: invalid target ${e.target}`);if(!nonneg(e.percent)||!integer(e.turns))fail(`${owner}: invalid percent/turns`);if(def.bases.length&&(!e.basis||!def.bases.includes(e.basis)))fail(`${owner}: invalid basis for ${e.effect_id}`);if(isInstantEffect(def.kind)&&(e.turns!==0||e.percent!==0))fail(`${owner}: instant effect ${e.effect_id} requires percent/turns = 0`);if((def.periodic||(def.kind!=='damage'&&def.kind!=='cleanse'&&!isInstantEffect(def.kind)))&&e.turns<1)fail(`${owner}: duration must be >= 1`);}};
+ const specs=(list:EffectSpec[],owner:string)=>{if(!Array.isArray(list)){fail(`${owner}: effects must be array`);return;}for(const e of list){const def=d.effects.find(x=>x.id===e.effect_id);if(!def){fail(`${owner}: missing effect ${e.effect_id}`);continue;}if(!TARGETS.includes(effectTarget(e,def)))fail(`${owner}: invalid target ${e.target}`);if(!nonneg(e.percent)||!integer(e.turns))fail(`${owner}: invalid percent/turns`);if(def.bases.length&&(!e.basis||!def.bases.includes(e.basis)))fail(`${owner}: invalid basis for ${e.effect_id}`);if(isInstantEffect(def.kind)&&(e.turns!==0||e.percent!==0))fail(`${owner}: instant effect ${e.effect_id} requires percent/turns = 0`);if(def.kind==='mineral_restore'&&(!Number.isInteger(e.percent)||(!def.periodic&&e.turns!==0)))fail(`${owner}: mineral effect ${e.effect_id} requires integer amount${def.periodic?'':' and turns = 0'}`);if((def.periodic||(def.kind!=='damage'&&def.kind!=='cleanse'&&!isInstantDef(def)))&&e.turns<1)fail(`${owner}: duration must be >= 1`);}};
  const unitIds=new Set<string>();
  for(const c of [...d.characters,...d.enemies]){if(c.flipX!==undefined&&typeof c.flipX!=='boolean')fail(`${c.id}: invalid flipX`);if(c.attackMoveToTarget!==undefined&&typeof c.attackMoveToTarget!=='boolean')fail(`${c.id}: invalid attackMoveToTarget`);if(unitIds.has(c.id))fail(`${c.id}: duplicate character/enemy ID`);unitIds.add(c.id);if(!integer(c.level)||c.level<1||c.level>180)fail(`${c.id}: level 1–180`);for(const k of STAT_KEYS)if(!nonneg(c[k]))fail(`${c.id}: invalid ${k}`);if(!RARITIES.includes(c.rarity))fail(`${c.id}: invalid rarity`);if(!CHARACTER_TYPES.includes(c.type))fail(`${c.id}: invalid type`);if(!ELEMENTS.includes(c.element))fail(`${c.id}: invalid element`);for(const k of GROWTH_KEYS)if(!nonneg(c.growth?.[k]))fail(`${c.id}: invalid growth ${k}`);if(c.critical_rate>100)fail(`${c.id}: critical rate must be 0–100`);if(c.critical_damage<100)fail(`${c.id}: critical damage must be >= 100`);if(c.hp<=0)fail(`${c.id}: HP must be > 0`);if(!Array.isArray(c.skill)||c.skill.length<(d.enemies.includes(c)?1:2)||c.skill.length>2||new Set(c.skill).size!==c.skill.length)fail(`${c.id}: requires ${d.enemies.includes(c)?"1–2":"2"} distinct skills`);else for(const id of c.skill)if(!d.skills.some(s=>s.id===id&&s.character_id===c.id))fail(`${c.id}: invalid skill ${id}`);if(!Array.isArray(c.ability)||c.ability.length>2||new Set(c.ability).size!==c.ability.length)fail(`${c.id}: invalid ability list (maximum 2 distinct abilities)`);else for(const id of c.ability)if(!d.abilities.some(a=>a.id===id))fail(`${c.id}: missing ability ${id}`);}
  const extras=(list:SkillExtraAnimation[]|undefined,owner:string)=>{if(list===undefined)return;if(!Array.isArray(list)){fail(owner+': extraAnimations must be array');return;}for(const e of list){try{extraAnimationAssets(e.asset);if(e.clip!==undefined&&typeof e.clip!=='string')throw Error('clip');if(e.scale!==undefined&&(!Number.isFinite(e.scale)||e.scale<=0))throw Error('scale');for(const v of [e.x,e.y])if(v!==undefined&&!Number.isFinite(v))throw Error('offset');}catch{fail(owner+': invalid extra animation');}}};
+ for(const c of [...d.characters,...d.enemies])if(c.statusCaster!==undefined)specs(c.statusCaster,c.id+' statusCaster');
  for(const s of d.skills){for(const flag of [s.moveToTarget,s.upgrade?.moveToTarget])if(flag!==undefined&&typeof flag!=='boolean')fail(`${s.id}: invalid moveToTarget`);extras(s.extraAnimations,s.id);extras(s.upgrade?.extraAnimations,s.id+' upgrade');if(![...d.characters,...d.enemies].some(c=>c.id===s.character_id))fail(`${s.id}: missing character/enemy`);if(!integer(s.cost)||!integer(s.cooldown))fail(`${s.id}: invalid cost/cooldown`);specs(s.effects,s.id);if(s.upgrade){if(s.upgrade.level!==160)fail(`${s.id}: upgrade level must be 160`);if(s.upgrade.cost!==undefined&&!integer(s.upgrade.cost))fail(`${s.id}: invalid upgrade cost`);if(s.upgrade.cooldown!==undefined&&!integer(s.upgrade.cooldown))fail(`${s.id}: invalid upgrade cooldown`);if(s.upgrade.effects)specs(s.upgrade.effects,s.id+' upgrade');}}
- for(const e of d.effects){if(!TARGETS.includes(e.target))fail(`${e.id}: invalid default target`);if(!nonneg(e.percent)||!integer(e.turns)||!Array.isArray(e.bases))fail(`${e.id}: invalid effect definition`);if(isInstantEffect(e.kind)&&(e.percent!==0||e.turns!==0||e.bases.length))fail(`${e.id}: invalid instant effect defaults`);}
- for(const a of d.abilities){if(!ABILITY_TRIGGERS.includes(a.trigger)||!integer(a.cooldown)||!Array.isArray(a.rules))fail(`${a.id}: invalid cooldown/rules`);else for(const r of a.rules){if(r.kind==='effect')specs([r.effect],a.id);else if(r.kind==='skill_evade_boost'){if(a.trigger!=='passive'||!nonneg(r.percent)||r.percent>100)fail(`${a.id}: skill evade boost requires passive and percent 0–100`);}else if(['iron_body','lifesteal','conditional_defense','initial_shield','until_first_turn_immunity','speed_boost'].includes(r.kind)){
+ for(const e of d.effects){if(!TARGETS.includes(e.target))fail(`${e.id}: invalid default target`);if(!nonneg(e.percent)||!integer(e.turns)||!Array.isArray(e.bases))fail(`${e.id}: invalid effect definition`);if(isInstantEffect(e.kind)&&(e.percent!==0||e.turns!==0||e.bases.length))fail(`${e.id}: invalid instant effect defaults`);if(e.kind==='mineral_restore'&&(!Number.isInteger(e.percent)||e.bases.length||(!e.periodic&&e.turns!==0)))fail(`${e.id}: invalid mineral effect defaults`);}
+ for(const a of d.abilities){if(!ABILITY_TRIGGERS.includes(a.trigger)||!integer(a.cooldown)||!Array.isArray(a.rules))fail(`${a.id}: invalid cooldown/rules`);else for(const r of a.rules){if(r.kind==='effect')specs([r.effect],a.id);else if(r.kind==='status_caster'){/* hiệu ứng nằm ở từng nhân vật */}else if(r.kind==='skill_evade_boost'){if(a.trigger!=='passive'||!nonneg(r.percent)||r.percent>100)fail(`${a.id}: skill evade boost requires passive and percent 0–100`);}else if(['iron_body','lifesteal','conditional_defense','initial_shield','until_first_turn_immunity','speed_boost'].includes(r.kind)){
  const expected=EXTRA_ABILITY_PRESETS.find(x=>x.rules[0]?.kind===r.kind)!;if(a.trigger!==expected.trigger)fail(`${a.id}: ${r.kind} requires ${expected.trigger}`);
  for(const [k,v] of Object.entries(expected.rules[0]!)){if(k==='kind')continue;const actual=(r as unknown as Record<string,unknown>)[k];if(typeof v==='number'&&(typeof actual!=='number'||!nonneg(actual)))fail(`${a.id}: invalid ${k}`);if(typeof v==='boolean'&&typeof actual!=='boolean')fail(`${a.id}: invalid ${k}`);}
  if(r.kind==='iron_body'&&r.thresholdPercent>100)fail(`${a.id}: threshold must be <= 100`);
  }}}
  return errors;
+}
+
+export type EffectVisualCategory = 'buff' | 'debuff' | 'control';
+
+export const EFFECT_BG_ASSETS: Record<EffectVisualCategory, string> = {
+    buff: '/res/effects/green-bg.png',
+    debuff: '/res/effects/red-bg.png',
+    control: '/res/effects/purple-bg.png',
+};
+
+export function resolveEffectCategory(kind: EffectKind): EffectVisualCategory {
+    if (kind === 'control') return 'control';
+    if (kind === 'debuff' || kind === 'shield_break' || kind === 'weakness') {
+        return 'debuff';
+    }
+    return 'buff';
+}
+
+export function effectComposedIconAsset(effectId: string): string {
+    return `/res/effects/icons/${effectId}.png`;
 }

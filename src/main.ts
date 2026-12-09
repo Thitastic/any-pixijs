@@ -1,5 +1,6 @@
-import { Application } from 'pixi.js';
+import { Application, Container } from 'pixi.js';
 import { HomeScreen } from './screens/HomeScreen';
+import { TestScreen } from './screens/TestScreen';
 import './style.css';
 
 const GAME_WIDTH = 1920;
@@ -17,6 +18,7 @@ async function main() {
     container.id = 'game-container';
     document.body.appendChild(container);
     container.appendChild(app.canvas);
+
     function resize() {
         const scale = Math.min(window.innerWidth / GAME_WIDTH, window.innerHeight / GAME_HEIGHT);
         app.canvas.style.width = `${GAME_WIDTH * scale}px`;
@@ -24,9 +26,41 @@ async function main() {
     }
     window.addEventListener('resize', resize);
     resize();
-    const homeScreen = new HomeScreen(app.ticker);
-    await homeScreen.init();
-    app.stage.addChild(homeScreen);
+
+    let currentScreen: Container | null = null;
+    let isTransitioning = false;
+
+    async function switchScreen(createNext: () => Container & { init(): Promise<void> }) {
+        if (isTransitioning) return;
+        isTransitioning = true;
+        try {
+            const nextScreen = createNext();
+            await nextScreen.init();
+
+            if (currentScreen) {
+                app.stage.removeChild(currentScreen);
+                currentScreen.destroy();
+            }
+
+            currentScreen = nextScreen;
+            app.stage.addChild(nextScreen);
+        } finally {
+            isTransitioning = false;
+        }
+    }
+
+    const showHomeScreen = () =>
+        switchScreen(() => new HomeScreen(app.ticker, {
+            onOpenMainStage: () => { void showTestScreen(); },
+        }));
+
+    const showTestScreen = () =>
+        switchScreen(() => new TestScreen(app.ticker, {
+            onBack: () => { void showHomeScreen(); },
+        }));
+
+    await showHomeScreen();
     app.ticker.start();
 }
+
 main().catch(console.error);
